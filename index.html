@@ -68,9 +68,9 @@ If unsure about which values to use for medium, source, and campaign, consult so
 
 	$('input[type="text"], select, textarea#input').on('change keyup paste', function(){
 		var html = $('#input').val();
-		var source = encodeURIComponent($('#source').val());
+		var source = encodeURIComponent($('#source').val().toLowerCase());
 		var medium = encodeURIComponent($('#medium').val());
-		var campaign = encodeURIComponent($('#campaign').val());
+		var campaign = encodeURIComponent($('#campaign').val().toLowerCase());
 
 		if (source == '' || medium == '' || campaign == '') {
 			$('#output').addClass('error').html('Source, medium, and campaign are all required.');
