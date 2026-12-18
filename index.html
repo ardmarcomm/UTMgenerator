@@ -72,7 +72,7 @@ If unsure about which values to use for medium, source, and campaign, consult so
 	var source = encodeURIComponent($('#source').val().toLowerCase());
 	var medium = encodeURIComponent($('#medium').val().toLowerCase());
 	var campaign = encodeURIComponent($('#campaign').val().toLowerCase());
-	var content = encodeURIComponent($('#content').val().toLowerCase());
+	var content = encodeURIComponent($('#content').val().toLowerCase().trim());
 
 	if (source == '' || medium == '' || campaign == '') {
 		$('#output').addClass('error').html('Source, medium, and campaign are all required.');
