@@ -68,26 +68,29 @@ If unsure about which values to use for medium, source, and campaign, consult so
 	var re = /[^"]*(?:alumni\.northwestern|secure\.ard\.northwestern|mentor\.northwestern|wewill\.northwestern|our\.northwestern|giving\.northwestern|catalyzer\.northwestern|events\.ard\.northwestern|give\.northwestern)[^"]*/gi;
 
 	$('input[type="text"], select, textarea#input').on('change keyup paste', function(){
-		var html = $('#input').val();
-		var source = encodeURIComponent($('#source').val().toLowerCase());
-		var medium = encodeURIComponent($('#medium').val());
-		var campaign = encodeURIComponent($('#campaign').val().toLowerCase());
-		var content = encodeURIComponent($('#content').val().toLowerCase());
+	var html = $('#input').val();
+	var source = encodeURIComponent($('#source').val().toLowerCase());
+	var medium = encodeURIComponent($('#medium').val().toLowerCase());
+	var campaign = encodeURIComponent($('#campaign').val().toLowerCase());
+	var content = encodeURIComponent($('#content').val().toLowerCase());
 
-		if (source == '' || medium == '' || campaign == '') {
-			$('#output').addClass('error').html('Source, medium, and campaign are all required.');
-		}
-		else {
-			var output = html.replace(re, function(match){
-				if (match.indexOf('utm_medium') < 0) {
-					match = check_for_query(match);
-				}
-				match += match.indexOf('utm_medium') > -1 ? '' : `utm_medium=${medium}`;
-				match += match.indexOf('utm_source') > -1 ? '' : `&utm_source=${source}`;
-				match += match.indexOf('utm_campaign') > -1 ? '' : `&utm_campaign=${campaign}`;
+	if (source == '' || medium == '' || campaign == '') {
+		$('#output').addClass('error').html('Source, medium, and campaign are all required.');
+	}
+	else {
+		var output = html.replace(re, function(match){
+			if (match.indexOf('utm_medium') < 0) {
+				match = check_for_query(match);
+			}
+			match += match.indexOf('utm_medium') > -1 ? '' : `utm_medium=${medium}`;
+			match += match.indexOf('utm_source') > -1 ? '' : `&utm_source=${source}`;
+			match += match.indexOf('utm_campaign') > -1 ? '' : `&utm_campaign=${campaign}`;
+			if (content !== '') {
 				match += match.indexOf('utm_content') > -1 ? '' : `&utm_content=${content}`;
-				return match
-			});		
+			}
+			return match;
+		});
+		
 
 			$('#output')
 				.removeClass('error')
